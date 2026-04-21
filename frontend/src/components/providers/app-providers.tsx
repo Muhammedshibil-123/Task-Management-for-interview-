@@ -13,8 +13,9 @@ export function AppProviders({ children }: AppProvidersProps) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="system"
-      enableSystem
+      defaultTheme="light"
+      themes={["light", "dark"]}
+      enableSystem={false}
       disableTransitionOnChange
     >
       <AuthBootstrap />

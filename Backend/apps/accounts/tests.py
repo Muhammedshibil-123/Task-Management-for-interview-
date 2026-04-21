@@ -5,6 +5,7 @@ from rest_framework.test import APIClient
 
 from .models import CustomUser
 from .serializers import DUPLICATE_EMAIL_MESSAGE, RegisterSerializer
+from apps.tasks.models import Task
 
 
 class RegisterViewTests(TestCase):
@@ -35,6 +36,22 @@ class RegisterViewTests(TestCase):
             response.data,
             {"email": [DUPLICATE_EMAIL_MESSAGE]},
         )
+        self.assertEqual(Task.objects.count(), 0)
+
+    def test_successful_register_starts_with_no_seeded_tasks(self):
+        response = self.client.post(
+            "/api/users/register/",
+            {
+                "name": "Fresh User",
+                "email": "fresh@example.com",
+                "password": "secret123",
+                "confirmPassword": "secret123",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(Task.objects.count(), 0)
 
     def test_serializer_create_translates_duplicate_email_integrity_error(self):
         CustomUser.objects.create_user(
@@ -55,6 +72,6 @@ class RegisterViewTests(TestCase):
             )
 
         self.assertEqual(
-            error_context.exception.detail["email"][0],
+            error_context.exception.detail["email"],
             DUPLICATE_EMAIL_MESSAGE,
         )

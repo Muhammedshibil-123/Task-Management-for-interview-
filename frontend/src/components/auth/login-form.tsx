@@ -88,9 +88,8 @@ export function LoginForm() {
               Keep work clear, current, and easy to move forward.
             </h1>
             <p className="text-base leading-7 text-muted-foreground sm:text-lg">
-              Sign in with a real backend-backed account. Tasks live in Django,
-              the access token stays in memory, and refresh uses an HttpOnly
-              cookie like your reference project.
+              Sign in to your workspace and manage your tasks with a simpler,
+              cleaner dashboard.
             </p>
           </div>
 
@@ -131,7 +130,7 @@ export function LoginForm() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="alex@bridgeon.dev"
+                  placeholder="alex@example.com"
                   autoComplete="email"
                   {...register("email")}
                 />

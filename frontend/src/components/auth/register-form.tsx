@@ -84,15 +84,14 @@ export function RegisterForm() {
 
           <div className="mt-12 max-w-2xl space-y-4">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-              Backend-backed workspace
+              Task management
             </p>
             <h1 className="text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
               Create an account and keep your tasks synced properly.
             </h1>
             <p className="text-base leading-7 text-muted-foreground sm:text-lg">
-              This version uses Django, JWT access tokens, and an HttpOnly
-              refresh cookie. Your tasks are stored in the backend, not inside
-              the browser.
+              Create your account, start with an empty workspace, and add only
+              the tasks you actually want to track.
             </p>
           </div>
 
@@ -123,8 +122,8 @@ export function RegisterForm() {
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="rounded-[calc(var(--radius)+0.05rem)] border bg-secondary/50 px-4 py-3 text-sm leading-6 text-muted-foreground">
-              A starter set of sample tasks will be added automatically so the
-              dashboard is ready right away.
+              Your dashboard starts empty so you can add your own tasks from
+              scratch.
             </div>
 
             <form className="space-y-5" onSubmit={onSubmit}>
@@ -147,7 +146,7 @@ export function RegisterForm() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="alex@bridgeon.dev"
+                  placeholder="alex@example.com"
                   autoComplete="email"
                   {...register("email")}
                 />

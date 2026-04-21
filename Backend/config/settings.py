@@ -23,7 +23,7 @@ def get_list_env(name: str, default: list[str]) -> list[str]:
 
 SECRET_KEY = os.getenv(
     "SECRET_KEY",
-    "django-insecure-bridgeon-task-management-development-secret-key",
+    "django-insecure-task-management-development-secret-key",
 )
 DEBUG = get_bool_env("DEBUG", True)
 

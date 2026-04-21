@@ -23,9 +23,9 @@ export function BrandMark({
         <CheckSquare className="size-5" />
       </span>
       <span className="flex flex-col leading-none">
-        <span className="uppercase">Bridgeon</span>
+        <span className="uppercase">Task</span>
         <span className="mt-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">
-          Tasks
+          Management
         </span>
       </span>
     </Link>

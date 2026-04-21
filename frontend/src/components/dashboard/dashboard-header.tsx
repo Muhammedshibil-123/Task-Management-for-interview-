@@ -61,25 +61,6 @@ export function DashboardHeader({
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="rounded-[calc(var(--radius)+0.05rem)] border bg-card px-4 py-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Workspace
-              </p>
-              <p className="mt-1 text-sm font-semibold text-foreground">
-                API-backed task board
-              </p>
-            </div>
-            <div className="rounded-[calc(var(--radius)+0.05rem)] border bg-card px-4 py-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Storage
-              </p>
-              <p className="mt-1 text-sm font-semibold text-foreground">
-                Django + JWT session
-              </p>
-            </div>
-          </div>
-
           <div className="hidden items-center gap-3 lg:flex">
             <ThemeToggle />
             <Button type="button" variant="outline" onClick={onLogout}>

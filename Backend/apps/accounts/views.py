@@ -1,14 +1,11 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.db import transaction
 from rest_framework import generics, permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView
-
-from apps.tasks.seeds import create_default_tasks_for_user
 
 from .serializers import (
     CustomTokenJwtSerializer,
@@ -44,10 +41,7 @@ class RegisterView(generics.GenericAPIView):
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-
-        with transaction.atomic():
-            user = serializer.save()
-            create_default_tasks_for_user(user)
+        user = serializer.save()
 
         return Response(
             {
