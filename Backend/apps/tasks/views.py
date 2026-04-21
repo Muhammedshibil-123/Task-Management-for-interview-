@@ -1,0 +1,18 @@
+from rest_framework import permissions, viewsets
+
+from .models import Task
+from .serializers import TaskSerializer
+
+
+class TaskViewSet(viewsets.ModelViewSet):
+    serializer_class = TaskSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return Task.objects.filter(owner=self.request.user).order_by(
+            "due_date",
+            "-updated_at",
+        )
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
